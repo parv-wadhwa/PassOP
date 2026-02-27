@@ -1,16 +1,111 @@
-# React + Vite
+# 🔐 PassOP – Full Stack Password Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PassOP is a full-stack Password Manager web application built using the MERN stack.  
+It allows users to securely store, edit, delete, and manage their passwords with a clean and responsive UI.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Live Features
 
-## React Compiler
+- 🔑 Add new passwords
+- ✏ Edit existing passwords
+- 🗑 Delete passwords
+- 📋 Copy credentials to clipboard
+- 👁 Toggle password visibility
+- 🔔 Toast notifications
+- 🌐 REST API integration
+- 💾 Persistent storage using MongoDB
+- 🎨 Clean UI with Navbar & Footer
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠 Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+- React (Vite)
+- React Hooks (useState, useEffect, useRef)
+- React Toastify
+- UUID
+- Tailwind CSS
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Body Parser
+- CORS
+
+---
+
+## 📂 Project Structure
+password-manager/
+│
+├── backend/
+│ ├── node_modules/
+│ ├── .env
+│ ├── package.json
+│ ├── package-lock.json
+│ └── server.js
+│
+├── public/
+├── src/
+│ ├── assets/
+│ ├── components/
+│ │ ├── Navbar.jsx
+│ │ ├── Footer.jsx
+│ │ └── Manager.jsx
+│ ├── App.jsx
+│ ├── App.css
+│ ├── index.css
+│ └── main.jsx
+│
+├── index.html
+├── vite.config.js
+├── package.json
+└── README.md
+
+⚙ Installation Guide
+
+1️⃣ Clone Repository
+
+```bash
+- git clone https://github.com/your-username/passop.git
+- cd passop
+
+2️⃣ Setup Backend
+cd backend
+npm install
+node server.js
+
+Server runs at:
+http://localhost:3000
+
+3️⃣ Setup Frontend
+cd ..
+npm install
+npm run dev
+
+Frontend runs at:
+http://localhost:5173
+
+📡 API Endpoints
+Get All Passwords
+GET /
+POST /
+Content-Type: application/json
+
+Delete Password
+DELETE /
+Content-Type: application/json
+
+🧠 How It Works
+- React frontend sends HTTP requests using Fetch API.
+
+- Express backend handles API routes.
+
+- MongoDB stores password data.
+
+- UUID ensures unique password IDs.
+
+- State updates instantly reflect changes in UI.
+

@@ -1,50 +1,56 @@
 const express = require('express')
 const dotenv = require('dotenv')
-const { MongoClient, FindOperators } = require('mongodb');
-const bodyparser = require('body-parser')
+const { MongoClient, ObjectId } = require('mongodb');
 const cors = require('cors')
 
 dotenv.config()
 
-// Connection URL
 const url = process.env.MONGODB_URI;
 const client = new MongoClient(url);
 
-// Database Name
 const dbName = 'passop';
 const app = express()
 const port = 3000
-app.use(bodyparser.json())
+
+app.use(express.json())
 app.use(cors())
 
-client.connect();
+let db;
 
-//Get all the passwords
+async function startServer() {
+  try {
+    await client.connect();
+    console.log("MongoDB Connected");
+
+    db = client.db(dbName);
+
+    app.listen(port, () => {
+      console.log(`Server running on http://localhost:${port}`)
+    });
+
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+startServer();
+
+// GET
 app.get('/', async (req, res) => {
-    const db = client.db(dbName);
-    const collection = db.collection('passwords');
-    const findResult = await collection.find({}).toArray();
-    res.json(findResult)
+    const data = await db.collection('passwords').find({}).toArray();
+    res.json(data)
 })
 
-//Save a passwords
+// POST
 app.post('/', async (req, res) => {
-    const password = req.body
-    const db = client.db(dbName);
-    const collection = db.collection('passwords');
-    const findResult = await collection.insertOne(password);
-    res.send({ success: true, result: findResult })
+    const result = await db.collection('passwords').insertOne(req.body);
+    res.json({ success: true, result })
 })
 
-//Delete a password by id
+// DELETE
 app.delete('/', async (req, res) => {
-    const password = req.body
-    const db = client.db(dbName);
-    const collection = db.collection('passwords');
-    const findResult = await collection.deleteOne(password);
-    res.send({ success: true, result: findResult })
-})
-
-app.listen(port, () => {
-    console.log(`Example app listening on http://localhost:${port}`)
+    const result = await db.collection('passwords').deleteOne({
+        _id: new ObjectId(req.body._id)
+    });
+    res.json({ success: true, result })
 })
